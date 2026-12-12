@@ -1,0 +1,5 @@
+package com.projectmitra.enums;
+
+public enum NotificationType {
+    APPLICATION_RECEIVED, APPLICATION_ACCEPTED, APPLICATION_REJECTED, TEAM_MEMBER_ADDED, TASK_ASSIGNED
+}
