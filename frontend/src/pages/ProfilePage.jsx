@@ -140,6 +140,7 @@ export const ProfilePage = () => {
             <div className="px-6 pb-6 pt-0 sm:flex sm:items-end sm:justify-between relative">
               <div className="sm:flex sm:items-end sm:space-x-5">
                 <div className="-mt-16 relative">
+                  console.log("Current User Data:", user);
                   <img
                     src={user?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250'}
                     alt={user?.fullName}
