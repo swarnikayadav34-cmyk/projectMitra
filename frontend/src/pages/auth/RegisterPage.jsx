@@ -16,13 +16,16 @@ import {
 
 export const RegisterPage = () => {
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    collegeName: '',
-    branch: '',
-    academicYear: '3rd Year'
+  fullName: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+  collegeName: '',
+  branch: '',
+  academicYear: '3rd Year',
+  gender: ''
+});
+ 
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -47,10 +50,9 @@ export const RegisterPage = () => {
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setError('');
 
     if (!formData.fullName.trim()) {
       setError('Please enter your full name');
@@ -82,6 +84,7 @@ export const RegisterPage = () => {
         collegeName: formData.collegeName.trim(),
         branch: formData.branch || branches[0],
         academicYear: formData.academicYear
+        gender: formData.gender
       });
       showToast('Registration successful! Welcome to ProjectMitra.', 'success');
       navigate('/dashboard');
@@ -232,6 +235,27 @@ export const RegisterPage = () => {
                 />
               </div>
             </div>
+            {/* Gender */}
+<div>
+  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+    Gender *
+  </label>
+
+  <select
+    name="gender"
+    value={formData.gender}
+    onChange={handleChange}
+    required
+    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-900"
+  >
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+    <option value="Prefer not to say">Prefer not to say</option>
+  </select>
+</div>
+          
 
             {/* Branch and Academic Year */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
